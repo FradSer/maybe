@@ -46,8 +46,13 @@ COPY . .
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile -j 0 app/ lib/
 
-# Precompiling assets for production without requiring secret RAILS_MASTER_KEY
-RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
+# Precompiling assets for production without requiring secret RAILS_MASTER_KEY.
+# Generate the Tailwind output first (fresh scan of app/assets/builds), then compile
+# assets; the grep fails the build loudly if tailwind.css ever goes missing from
+# the manifest again instead of shipping a broken image.
+RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails tailwindcss:build && \
+    SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile && \
+    grep -q '"tailwind.css"' public/assets/.manifest.json
 
 # Final stage for app image
 FROM base
@@ -75,8 +80,8 @@ COPY --from=build /rails /rails
 # /data holds the persistent postgres + redis data (mounted as the maybe-data volume).
 RUN groupadd --system --gid 1000 rails && \
     useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash && \
-    chown -R rails:rails db log storage tmp && \
-    mkdir -p /data && chown rails:rails /data
+    mkdir -p db log storage tmp /data && \
+    chown -R rails:rails db log storage tmp /data
 USER 1000:1000
 
 # Entrypoint initializes the data dirs, then execs the given command (supervisord).
