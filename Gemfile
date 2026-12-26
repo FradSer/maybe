@@ -105,7 +105,9 @@ group :development do
 end
 
 group :test do
-  gem "capybara"
+  # Chrome 158 rejects wildcard origins during teardown. Return to RubyGems
+  # once a release includes teamcapybara/capybara#2868.
+  gem "capybara", git: "https://github.com/teamcapybara/capybara.git", ref: "2171fc39b83c8711bd7d9db84785e729f4c5f466"
   gem "selenium-webdriver"
   gem "mocha"
   gem "vcr"
