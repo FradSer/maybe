@@ -4,7 +4,7 @@ on:
   workflow_call:
 
 jobs:
-  # Ruby 3.4.4 has prebuilt binaries for Ubuntu 24.04, but not 26.04.
+  # Keep all Ruby jobs on the same Ubuntu LTS image.
   scan_ruby:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

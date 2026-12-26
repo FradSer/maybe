@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version and Gemfile
-ARG RUBY_VERSION=3.4.4
+ARG RUBY_VERSION=3.4.13
 # Pin the Debian version: the floating -slim tag will re-point to trixie (postgresql-17
 # at different paths) when the Ruby image is rebuilt upstream.
 FROM registry.docker.com/library/ruby:$RUBY_VERSION-slim-bookworm AS base

@@ -1,5 +1,5 @@
-ARG RUBY_VERSION=3.4.4
-FROM ruby:${RUBY_VERSION}-slim-bullseye
+ARG RUBY_VERSION=3.4.13
+FROM ruby:${RUBY_VERSION}-slim-bookworm
 
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
   && apt-get -y install --no-install-recommends \

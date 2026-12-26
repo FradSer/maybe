@@ -5,7 +5,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 ## Common Development Commands
 
 ### Setup & Versions
-- Ruby 3.4.4, Rails ~> 7.2.2
+- Ruby 3.4.13, Rails ~> 7.2.2
 
 ### Development Server
 - `bin/dev` - Start development server (Rails, Sidekiq, Tailwind CSS watcher)

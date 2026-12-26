@@ -45,7 +45,7 @@ ssh frad-nas "cd /root/maybe-app && DOCKER_BUILDKIT=0 docker build --build-arg B
 - Keep the Aliyun mirror build-arg — bundler needs it on this network, especially when Gemfile.lock changes.
 - When the build finishes, confirm `BUILD_EXIT=0` and tail `~/maybe-build-deploy.log` on the NAS if it failed.
 - No manual migration step: the rails supervisord program runs `./bin/rails db:prepare` on every (re)start, which no-ops when schema_migrations is current.
-- The base image is pinned to `ruby:3.4.4-slim-bookworm` — do not unpin (trixie ships postgresql-17 at different paths and the pg_dropcluster build step would break).
+- The base image is pinned to `ruby:3.4.13-slim-bookworm` — do not unpin (trixie ships postgresql-17 at different paths and the pg_dropcluster build step would break).
 
 ## Step 3: Recreate the container
 
